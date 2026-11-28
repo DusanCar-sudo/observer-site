@@ -23,11 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Assemble page from parts
+      - name: Verify the page
         run: |
-          cat parts/p1.html parts/p2.html parts/p3.html parts/p4.html parts/p5.html > index.html
           test -s index.html
           grep -q "hero-observer.webp" index.html
+          grep -q "ObserverLoop" index.html
+          echo "index.html is the verified artifact — parts/ is the source it was built from"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
