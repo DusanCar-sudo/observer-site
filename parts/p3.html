@@ -1,0 +1,66 @@
+<!-- 02 · THREE JOBS + LOOP INSTRUMENT -->
+<section class="section" id="three" data-chapter="2" aria-labelledby="three-title" style="background:var(--void-2)">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">02</span>Three jobs, nothing else<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="three-title">Observer does <em>no work</em> of its own.</h2>
+      <p class="lede reveal">Not a better agent. Not a bigger model. A supervisor with exactly three jobs — and a hard rule that it never writes a fact the supervised agent will believe.</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:72px">
+      <article class="pillar pillar--ground reveal">
+        <span class="pillar__n">JOB 01</span>
+        <h3>Grounding</h3>
+        <p>Keep the agent tied to evidence it actually has, so it stops asserting files, symbols, command output and test results that do not exist.</p>
+        <div class="pillar__foot"><span>verdict</span><b>pass · unverified · contradicted</b></div>
+      </article>
+      <article class="pillar pillar--attn reveal">
+        <span class="pillar__n">JOB 02</span>
+        <h3>Attention</h3>
+        <p>Keep it pointed at the goal it was given, and break it out of loops when it starts thrashing — measured by repetition that carries no new information.</p>
+        <div class="pillar__foot"><span>signal</span><b>same call + same result, fast</b></div>
+      </article>
+      <article class="pillar pillar--ctx reveal">
+        <span class="pillar__n">JOB 03</span>
+        <h3>Context</h3>
+        <p>Keep context clean enough that the first two remain possible. Observer audits compaction; it does not perform it — and it can say so with data.</p>
+        <div class="pillar__foot"><span>stance</span><b>audit, don't rewrite</b></div>
+      </article>
+    </div>
+
+    <div class="eyebrow reveal" id="loop" style="scroll-margin-top:80px"><span class="eyebrow__n">03</span>The loop detector — live<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head" style="margin-bottom:28px">
+      <h2 class="display reveal">Watch it catch the loop<br><em>before the agent can't.</em></h2>
+      <p class="lede reveal">This is the real rule, running in your browser: the same normalisation and the same rate condition as the shipped detector. Switch to <b>polling</b> to see why "repeated call" alone is the wrong alarm.</p>
+    </div>
+
+    <div class="instr reveal" id="loopInstr">
+      <div class="instr__bar">
+        <div class="l"><span>detector</span><b>loop.ts</b><span>threshold <span id="ro-th">5</span> · window <span id="ro-win">10</span> min</span></div>
+        <div class="r">
+          <span class="lamp" id="lamp">no loop</span>
+          <span class="lamp is-ok" id="lamp-mode">observe-only · nothing mutated</span>
+        </div>
+      </div>
+      <div class="instr__body">
+        <div class="scope">
+          <canvas id="scope" aria-label="Timeline of tool calls; repeated calls with identical results stack into a loop"></canvas>
+          <p class="scope__empty" id="scopeEmpty">Press run to replay a session</p>
+        </div>
+        <div class="log" id="log" aria-live="off"></div>
+      </div>
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Scenario">
+          <button type="button" data-scene="thrash" class="is-on">Thrash loop</button>
+          <button type="button" data-scene="poll">Legitimate polling</button>
+          <button type="button" data-scene="mixed">Mixed session</button>
+        </div>
+        <label>N <input type="range" id="sl-n" min="3" max="12" value="5" step="1"><b id="ro-n">5</b></label>
+        <label>speed <input type="range" id="sl-speed" min="1" max="10" value="4" step="1"><b id="ro-speed">4×</b></label>
+        <button class="mini-btn mini-btn--verd" type="button" id="btnRun">▶ Run</button>
+        <button class="mini-btn" type="button" id="btnPause">❚❚ Pause</button>
+        <button class="mini-btn" type="button" id="btnReset">Reset</button>
+      </div>
+      <p class="log__note" id="loopNote">The rule: same normalised call <b>and</b> same result hash, N times inside one sliding window. Calls with no observed result are never alarmed on.</p>
+    </div>
+  </div>
+</section>

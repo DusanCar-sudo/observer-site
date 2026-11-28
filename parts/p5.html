@@ -1,0 +1,210 @@
+<!-- 06 · EVIDENCE + RECORD -->
+<section class="section" id="record" data-chapter="6" aria-labelledby="rec-title">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">06</span>Measured before built<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="rec-title">No detector shipped<br>until the corpus <em>disagreed</em> with us.</h2>
+      <p class="lede reveal">An observational study over 73 real agent sessions — 296 MB of tool results, no embeddings, no model calls. Its job was to find out whether our prior was wrong. It was.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:56px;align-items:start">
+      <div class="reveal">
+        <table class="ev">
+          <thead><tr><th>What the corpus said</th><th>Value</th><th>What we did</th></tr></thead>
+          <tbody>
+            <tr><td>Qualified sessions analysed</td><td class="num">42 / 73</td><td>—</td></tr>
+            <tr><td>Redundant bytes in corpus surface</td><td class="num">22.3%</td><td>Measured, not assumed</td></tr>
+            <tr><td>Of which exact-duplicate calls</td><td class="num">98.9%</td><td>Build the repeat counter</td></tr>
+            <tr><td>Duplicate bytes with <span class="mono">isError</span></td><td class="num">612 B</td><td>Drop error-conditioned alarm</td></tr>
+            <tr><td>Lead–lag, noise ↔ drift</td><td class="num">r ≤ 0.02</td><td>Do not build a cleaner</td></tr>
+            <tr><td>Null model reproduces the "tilt"</td><td class="num">33 : 0</td><td>Treat the tilt as artefact</td></tr>
+            <tr><td>Largest single loop</td><td class="num">891 calls</td><td>Add the rate window</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="reveal">
+        <p class="pull" style="font-size:clamp(22px,2.4vw,32px)">The raw correlation showed a tidy <em>"drift leads noise"</em> tilt — 14 sessions to 1. It matched the architect's prior beautifully.</p>
+        <p class="lede" style="margin-top:22px">Then a null simulation — identical events raising both series at the same step, with <b>zero</b> true lead in either direction — reproduced the tilt and then some: 33 to 0, same curve shape, larger amplitudes. The signal was a measurement artefact. Once removed, every predictive coefficient collapsed to about zero.</p>
+        <p class="lede" style="margin-top:14px">What remained was better: thrashing episodes <em>are</em> the noise. The same event counted twice. So Observer builds the loop detector and does not build the cleaner.</p>
+      </div>
+    </div>
+
+    <div class="split" style="margin-bottom:72px">
+      <figure class="plate reveal">
+        <img src="assets/plate-ledger.webp" width="1400" height="1000" alt="Seven ledger blocks joined by hash links, one highlighted in vermilion" loading="lazy" decoding="async">
+        <figcaption><span>Fig. 3 — evidence ledger</span><b>Append-only, hashed, content-addressed.</b></figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:18px"><span class="eyebrow__n">LEDGER</span>The record is the product<span class="eyebrow__rule"></span></p>
+        <p class="lede">Observer's first deliverable is not an intervention. It is an <b>append-only, hash-chained ledger</b> of what the agent actually did and what was actually observed — raw bytes recorded with socket-level identity, including chunk boundaries and mid-character UTF-8 splits.</p>
+        <p class="lede" style="margin-top:14px">Byte fidelity cannot be proven inside an HTTP server, so it isn't. It's proven on a named test suite against a full-corpus fixture rig: upstream-saw hash equals client-sent hash on every fixture, and new fixtures are covered automatically.</p>
+        <div class="term" style="margin-top:22px">
+          <div class="term__bar"><i></i><i></i><i></i><span>a1-upstream-byte-identity · rig conformance</span></div>
+<pre><span class="c">// the only honest way to claim fidelity</span>
+<span class="k">assert</span> sha(upstream_saw) <span class="w">==</span> sha(client_sent)  <span class="c">// every fixture</span>
+<span class="k">assert</span> <span class="v">0</span> diffs                            <span class="c">// status, headers, body</span>
+<span class="k">assert</span> json_codec_in_src <span class="w">===</span> <span class="v">null</span>        <span class="c">// source-scanned</span>
+
+<span class="r">A6</span>  poisoned recorder: DOA + mid-response
+     → traffic <span class="v">zero-diff</span>, failures counted, no hangs</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · WRONG -->
+<section class="section" data-surface="light" aria-labelledby="wrong-title" style="background:var(--vellum)">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">07</span>The record, including the wrong parts<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="wrong-title" style="color:var(--ink)">A project about unfounded claims<br>should not <em>launder its own.</em></h2>
+      <p class="lede reveal">Kept visible on purpose. Six things the design got wrong, and what disproved each one.</p>
+    </div>
+    <div class="grid-3">
+      <article class="incident reveal">
+        <span class="incident__tag">Refuted by study</span>
+        <h3>"Compact context to keep the agent sharp."</h3>
+        <p>No temporal lead–lag between noise and drift in either direction. The apparent signal was reproduced by a null model with zero true lead.</p>
+        <p class="lesson">→ Build the loop detector, not the cleaner.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag">Refuted by corpus</span>
+        <h3>"Loops are repeated failures."</h3>
+        <p>Only 612 bytes of duplicate content in the whole corpus was an error. Agents repeat commands that succeed.</p>
+        <p class="lesson">→ Count repetition regardless of error status.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag incident__tag--brass">Refuted by execution</span>
+        <h3>"A model can't confer trust if we omit fields."</h3>
+        <p>A present-but-null input returns null with an <em>empty</em> warning list. Silent inaction, looking healthy.</p>
+        <p class="lesson">→ Static identifier extraction + <span class="mono">unknown</span> as an enum member.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag incident__tag--brass">Caught by a teammate</span>
+        <h3>"The first target speaks Anthropic."</h3>
+        <p>It speaks OpenAI-compatible — <span class="mono">tools[].parameters</span>, not <span class="mono">input_schema</span>. Found by reading a real request header rather than assuming.</p>
+        <p class="lesson">→ Verify the wire before designing the adapter.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag incident__tag--brass">Caught by its own detector</span>
+        <h3>"Same call, same result = loop."</h3>
+        <p>The first run accused its own author: six <span class="mono">list_agents</span> polls over 101 minutes, correctly waiting for a teammate.</p>
+        <p class="lesson">→ Add the rate condition. Zero new information ≠ pathological.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag">Unresolved</span>
+        <h3>Who wrote those four files?</h3>
+        <p>Two agents, two confident provenance claims, both false — disproved from npm's invocation log. The honest answer was "unidentified from available evidence."</p>
+        <p class="lesson">→ Provenance is observed, never inferred. The correction runs upward.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · STATUS -->
+<section class="section" aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">08</span>Where it stands<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="status-title">Observe first.<br><em>Intervene</em> once measured.</h2>
+      <p class="lede reveal">Milestone 1 mutates nothing — on purpose. The false-positive rate isn't known until it's measured on real transcripts, and mutating an agent's context on an unmeasured detector is how a supervisor earns the reputation that gets it switched off.</p>
+    </div>
+    <ol class="road reveal">
+      <li class="is-now">
+        <span class="st st--now">Now · V0–V4</span>
+        <h3>Byte-faithful pass-through</h3>
+        <p>Capture, gateway and rig. Socket-byte identity including chunk boundaries; fail-open proven by poisoning; latency gated reference-relative.</p>
+        <p class="meta">DSH → qwen · OpenAI-compatible · SSE streaming</p>
+      </li>
+      <li class="is-next">
+        <span class="st">Next · V5–V7</span>
+        <h3>Normalise, identify, ledger</h3>
+        <p>Streaming response normaliser and tool-call reassembly, declared-first session identity, hash-chained evidence ledger.</p>
+        <p class="meta">Round-trip identity is the hard part</p>
+      </li>
+      <li>
+        <span class="st">Then · V8–V9</span>
+        <h3>Detectors + dashboard</h3>
+        <p>Observe-only loop and grounding detectors over the ledger; a read-only operator timeline.</p>
+        <p class="meta">Fires ≤ 20 iterations on the 891-call session</p>
+      </li>
+      <li>
+        <span class="st">Later</span>
+        <h3>Supervision, earned</h3>
+        <p>Annotation, challenge and block — each switched on only after its false-positive rate is known. Reversible per session.</p>
+        <p class="meta">I1–I5 hold throughout</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta" aria-labelledby="cta-title">
+  <div class="cta__bg" aria-hidden="true"><img src="assets/hero-observer.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="cta__in wrap">
+    <p class="kicker reveal" style="justify-content:center;margin-bottom:0"><span class="tag tag--verd">Open design record</span><span class="kicker__sep">/</span>Every wrong turn documented</p>
+    <h2 class="display reveal" id="cta-title" style="font-size:var(--step-4)">Stop trusting the agent<br>that says <em>"trust me."</em></h2>
+    <p class="lede reveal">Read the brainstorm, the study, and the parts where the lead was wrong. Then point a session at it and watch what your agent actually does.</p>
+    <div class="cta__actions reveal">
+      <a class="btn btn--brass" href="https://github.com/DusanCar-sudo/Observer" target="_blank" rel="noopener">Read the repository <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="mailto:aura@leanproiq.com?subject=Observer">Talk to the author</a>
+    </div>
+    <p class="cta__meta reveal">Observer · part of the Aura ecosystem · leanproiq.com · Da Nang · Belgrade · everywhere</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:14px"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Observer</span></a>
+        <p>A standalone supervisory runtime for AI agents. It does no work of its own.</p>
+      </div>
+      <div>
+        <h4>Chapters</h4>
+        <a href="#why">Why a supervisor</a>
+        <a href="#three">Three jobs</a>
+        <a href="#loop">Loop detector</a>
+        <a href="#invariants">Invariants</a>
+      </div>
+      <div>
+        <h4>Design record</h4>
+        <a href="https://github.com/DusanCar-sudo/Observer/blob/main/BRAINSTORM.md" target="_blank" rel="noopener">Brainstorm ↗</a>
+        <a href="https://github.com/DusanCar-sudo/Observer/blob/main/docs/research/noise-drift-study.md" target="_blank" rel="noopener">Noise–drift study ↗</a>
+        <a href="https://github.com/DusanCar-sudo/Observer/blob/main/docs/spec/decision-model.md" target="_blank" rel="noopener">Decision model ↗</a>
+        <a href="https://github.com/DusanCar-sudo/Observer/blob/main/docs/spec/vertical-slice-tasks.md" target="_blank" rel="noopener">Task breakdown ↗</a>
+      </div>
+      <div>
+        <h4>Ecosystem</h4>
+        <a href="https://leanproiq.com" target="_blank" rel="noopener">Lean Progress IQ ↗</a>
+        <a href="https://leanroboiq.online" target="_blank" rel="noopener">Lean Robotics IQ ↗</a>
+        <a href="mailto:aura@leanproiq.com">aura@leanproiq.com</a>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Dušan Milosavljević · Observer</span>
+      <span>fail open · no silent mutation · never authors facts</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="palette" aria-label="Command palette">
+  <div class="dlg__head"><span>:command</span><span>esc to close</span></div>
+  <div class="dlg__body">
+    <input id="cmdInput" type="text" placeholder="Type a command…" autocomplete="off" aria-label="Command">
+    <ul class="cmd-list" id="cmdList"></ul>
+  </div>
+</dialog>
+
+<dialog id="ledger" aria-label="Evidence ledger">
+  <div class="dlg__head"><span>Evidence ledger · this page</span><span>append-only</span></div>
+  <div class="dlg__body">
+    <ul class="ledger-list" id="ledgerList"></ul>
+    <p class="ledger-empty" id="ledgerEmpty">Nothing recorded yet. Every section you read and every instrument you run is appended here with a hash — the same discipline the runtime holds itself to.</p>
+  </div>
+</dialog>
+
+<script src="scripts/loop.js" defer></script>
+<script src="scripts/app.js" defer></script>

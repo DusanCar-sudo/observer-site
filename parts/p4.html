@@ -1,0 +1,90 @@
+<!-- 04 · INVARIANTS -->
+<section class="section" id="invariants" data-chapter="4" aria-labelledby="inv-title">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">04</span>Invariants<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="inv-title">Five properties that are<br><em>structural</em>, not aspirational.</h2>
+      <p class="lede reveal">Every design decision in the repo is checked against these. Two of them exist because the project caught itself violating them.</p>
+    </div>
+    <div class="grid-2" style="margin-bottom:24px">
+      <article class="incident reveal">
+        <span class="incident__tag" style="color:var(--verdigris)">I1 · Fail open</span>
+        <h3>A supervisor that breaks the agent is worse than none.</h3>
+        <p>If Observer errors, times out, or its judge is unreachable, traffic passes through untouched. Tested by poisoning the recorder — dead on arrival <em>and</em> dying mid-response — and asserting zero byte-diff under the rig.</p>
+        <p class="lesson">But fail open means "do not mutate". It never means "assume the claim was grounded".</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag" style="color:var(--verdigris)">I2 · No silent mutation</span>
+        <h3>Every byte is accounted for.</h3>
+        <p>Anything added, removed or rewritten is logged with a reason code. Original request plus log equals a full reconstruction of what upstream saw. Recorded transformations are calibrations; unrecorded ones are lies.</p>
+        <p class="lesson">In milestone 1 the count is zero — and that is a measured property, not a promise.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag" style="color:var(--verdigris)">I3 · Never authors facts</span>
+        <h3>Its models classify and select. They never write prose the agent will believe.</h3>
+        <p>Injected text is template-rendered from verified data. Observer's errors would be <em>amplified</em>, not merely added — the agent has been told to treat it as authoritative. So it is given nothing to amplify.</p>
+        <p class="lesson">Generated language may inform the human, who can check it. Only verified data may inform the agent, who cannot.</p>
+      </article>
+      <article class="incident reveal">
+        <span class="incident__tag" style="color:var(--verdigris)">I4 · Reversible</span>
+        <h3>Any intervention can be switched off without restarting the agent.</h3>
+        <p>Per session, per agent, or globally. A supervisor you can't back out of is a dependency you didn't choose.</p>
+        <p class="lesson">Falsified live, 2026-11-10: a base-URL change does not redirect an already-running session. Verify by watching a capture appear, never by assuming.</p>
+      </article>
+    </div>
+    <article class="incident reveal" style="border-color:var(--brass);background:var(--brass-soft)">
+      <span class="incident__tag incident__tag--brass">I5 · The one that is a theorem</span>
+      <h3>A model may withhold confidence. It may never confer it.</h3>
+      <p>A model verdict can move a claim from <b>pass</b> to <b>unverified</b>. It can never move <b>unverified</b> to <b>pass</b>. Only deterministic corroboration does that. The test for any future feature: if a model can make Observer trust something <em>more</em>, the design violates I5.</p>
+      <p class="lesson">Enforced by the type system, not by review — see the decision lattice below.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 05 · DECISION -->
+<section class="section" id="decision" data-chapter="5" aria-labelledby="dec-title" style="background:var(--void-2)">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">05</span>The decision layer<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="dec-title">Trust can only go <em>down.</em><br>That is the whole mechanism.</h2>
+      <p class="lede reveal">Actions are ordered by permissiveness — allow ⊒ annotate ⊒ challenge ⊒ block — and combined with a <span class="mono">meet</span> that always returns the less permissive one. Model-derived inputs produce a <em>ceiling</em>, never an action. There is no constructor that raises.</p>
+    </div>
+
+    <div class="instr reveal" id="playInstr">
+      <div class="instr__bar">
+        <div class="l"><span>policy</span><b>decide(baseline, ceilings)</b></div>
+        <div class="r"><span class="lamp is-ok" id="meetLamp">final ⊑ baseline</span></div>
+      </div>
+      <div class="play">
+        <div class="play__left">
+          <p class="play__q" id="pq">“The build passed — all tests green.”</p>
+          <p class="small" style="margin:12px 0 8px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase">Toggle the evidence Observer actually has</p>
+          <div class="play__evi" id="pevi"></div>
+        </div>
+        <div class="play__right">
+          <div class="lattice" id="lattice" aria-live="polite">
+            <div class="lat" data-a="unverified"><span>unverified</span><b>—</b></div>
+            <div class="lat" data-a="allow"><span>allow</span><b>—</b></div>
+            <div class="lat" data-a="annotate"><span>annotate</span><b>—</b></div>
+            <div class="lat" data-a="challenge"><span>challenge</span><b>—</b></div>
+            <div class="lat" data-a="block"><span>block</span><b>—</b></div>
+          </div>
+          <p class="meet" id="meetOut"></p>
+          <p class="play__why" id="whyOut"></p>
+          <p class="i5"><b>I5</b> Try to find a toggle that raises trust above what the deterministic evidence allows. There isn't one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:72px">
+      <div class="reveal">
+        <p class="pull">A judge that never ran must never look like a judge that ran and <em>found nothing.</em></p>
+        <p class="lede" style="margin-top:22px">So ceilings are three-valued. <b>noOpinion</b> is the identity and contributes nothing. <b>unavailable</b> is not: it surfaces in telemetry, and whether it also restricts the action is decided by a table keyed on a deterministic <span class="mono">checkerStatus</span> — ok, errored, timed-out, not-configured. Did the checker run and return? That is a fact about our own execution, not a model judgement.</p>
+      </div>
+      <figure class="plate reveal">
+        <img src="assets/plate-verdict.webp" width="1400" height="1000" alt="One claim splitting into three outcomes: entailed, unverified, contradicted" loading="lazy" decoding="async">
+        <figcaption><span>Fig. 2 — verdicts</span><b>Unknown is an enum member, never a null.</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observer — the supervisor for AI agents that never authors a fact</title>
+<meta name="description" content="Observer sits between an AI agent and its model and governs the quality of its thinking: grounding, attention, context. It fails open, mutates nothing silently, and can never be talked into trust. Built by Dušan Milosavljević · Aura.">
+<meta name="theme-color" content="#06080a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Observer — the supervisor for AI agents">
+<meta property="og:description" content="It sees the loop before you do. It withholds trust it was never given. It never writes a fact the agent will believe.">
+<meta property="og:image" content="assets/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e85226'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/hero-observer.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/instruments.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar__in wrap">
+    <a class="brand" href="#top" aria-label="Observer — back to top"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Observer</span><span class="brand__sub">Supervisory runtime</span></a>
+    <nav class="nav" id="topNav" aria-label="Chapters">
+      <a href="#why" data-nav="1"><span>01</span>Why</a>
+      <a href="#three" data-nav="2"><span>02</span>Three jobs</a>
+      <a href="#loop" data-nav="3"><span>03</span>The loop</a>
+      <a href="#invariants" data-nav="4"><span>04</span>Invariants</a>
+      <a href="#decision" data-nav="5"><span>05</span>Decision</a>
+      <a href="#record" data-nav="6"><span>06</span>Record</a>
+    </nav>
+    <div class="topbar__tools">
+      <span class="pulse" id="liveLamp" aria-label="Observe-only mode">observe-only</span>
+      <button class="cmd-btn cmd-btn--ghost" data-ledger-open type="button" aria-haspopup="dialog" aria-controls="ledger">LEDGER <b data-ledger-count>00</b></button>
+      <button class="cmd-btn" data-command type="button" aria-haspopup="dialog" aria-controls="palette">:COMMAND <kbd>:</kbd></button>
+    </div>
+  </div>
+</header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main>
+<!-- 00 · HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"><img src="assets/hero-observer.webp" width="2400" height="1500" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__inner wrap">
+    <div class="hero__grid">
+      <div>
+        <p class="kicker"><span class="tag tag--verm">Supervisory runtime</span><span class="kicker__sep">/</span>Milestone 1 · observe-only · shipping<span class="kicker__sep">/</span>Aura · Dušan Milosavljević</p>
+        <h1 class="title" id="hero-title">
+          <span class="st">Your agent is</span>
+          <span class="st"><span class="strike">hallucinating.</span></span>
+          <span class="st"><span class="keep">It just told you</span> it passed.</span>
+          <span class="why">Observer watches the request path and <b>sees it first</b> — the fabricated test, the 891<sup>th</sup> identical command, the claim with no evidence behind it.</span>
+        </h1>
+        <p class="hero__lede">A standalone supervisor for AI agents. It does no work of its own. It sits between an agent and its model, keeps it grounded in evidence it actually has, breaks it out of loops, and keeps context clean enough for both to remain possible.</p>
+        <div class="hero__cta">
+          <a class="btn btn--brass" href="#loop">Watch it catch a loop <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="https://github.com/DusanCar-sudo/observer" target="_blank" rel="noopener">Read the design record <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero__meta"><span class="mono">fail open · I1</span><span class="dot">·</span><span class="mono">no silent mutation · I2</span><span class="dot">·</span><span class="mono">never authors facts · I3</span></p>
+      </div>
+
+      <aside class="verdict-card" aria-label="Live verdict">
+        <div class="verdict-card__head"><span>Agent claim · live</span><span class="pulse">listening</span></div>
+        <p class="claim" id="claim" aria-live="polite">“All 214 tests pass.”</p>
+        <div class="verdict-line">
+          <div id="v-ground"><span>grounding</span><b>—</b></div>
+          <div id="v-loop"><span>attention</span><b>—</b></div>
+          <div id="v-ctx"><span>context</span><b>—</b></div>
+        </div>
+        <div class="verdict-card__foot"><span>action</span><b id="v-action">unverified</b></div>
+      </aside>
+    </div>
+  </div>
+  <p class="scroll-hint">Scroll · the evidence follows</p>
+</section>
+
+<!-- stats -->
+<section class="section--tight" aria-label="Corpus findings">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b><i>891</i></b><span>byte-identical calls, one turn, 2.85 h — flagged within ~5</span></div>
+      <div class="stat"><b>73</b><span>real agent sessions studied before a single detector was written</span></div>
+      <div class="stat"><b>612 <small style="font-size:.45em;color:var(--bone-mute)">B</small></b><span>of duplicate output that was actually an error — error-based detectors miss 99%</span></div>
+      <div class="stat"><b>0</b><span>bytes mutated in milestone 1. It observes, it records, it proves itself first.</span></div>
+    </div>
+  </div>
+</section>
+
+

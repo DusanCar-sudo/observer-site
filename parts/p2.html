@@ -1,0 +1,42 @@
+<!-- 01 · WHY -->
+<section class="section" id="why" data-chapter="1" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="eyebrow__n">01</span>Why a supervisor<span class="eyebrow__rule"></span></div>
+    <div class="chapter-head">
+      <h2 class="display reveal" id="why-title">You cannot fix a mind<br>from <em>outside</em> its request path.</h2>
+      <p class="lede reveal">Reading an agent's logs lets you complain afterwards. Only standing in the middle lets you act. Observer is a gateway between the agent and its model: it terminates, normalises, judges, and forwards. A read-only watcher covers the agents that can't be rerouted. Both share one analysis core, so policy is written once.</p>
+    </div>
+
+    <div class="split" style="margin-bottom:64px">
+      <figure class="plate reveal">
+        <img src="assets/plate-loop.webp" width="1400" height="1000" alt="A single continuous trace that tightens into a dense knot at its centre" loading="lazy" decoding="async">
+        <figcaption><span>Fig. 1 — the pathology</span><b>One turn. 2,174 tool calls. 891 of them identical.</b></figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="pull">The agent did not fail.<br>It <em>repeated a command that succeeded</em> — 891 times, for nearly three hours, inside a single turn.</p>
+        <p class="lede" style="margin-top:22px">Every call returned the same 483 bytes. Zero new information, each time. A trivial deterministic counter would have flagged it within five to twenty iterations. It then ran roughly 870 more. This is not a hypothetical. It is one session from a real corpus of 73, and it is 84% of all duplicate events in that corpus.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="pillar pillar--ground reveal">
+        <span class="pillar__n">A</span>
+        <h3>It asserts what it never observed</h3>
+        <p>Files that don't exist. Tests that never ran. A function name that reads plausibly and resolves to nothing. The claim is formed from evidence that sat <em>near</em> it, not evidence that <em>entailed</em> it — and then the agent acts on it.</p>
+        <div class="pillar__foot"><span>Observable as</span><b>ungrounded claim</b></div>
+      </article>
+      <article class="pillar pillar--attn reveal">
+        <span class="pillar__n">B</span>
+        <h3>It loops on things that work</h3>
+        <p>Thrashing isn't a string of failures. Only 612 bytes of duplicate content across 73 sessions carried an error flag. Agents re-run commands that <em>succeed</em> — polling, re-reading, losing the thread — and the context fills with the same answer.</p>
+        <div class="pillar__foot"><span>Observable as</span><b>repeat + identical result</b></div>
+      </article>
+      <article class="pillar pillar--ctx reveal">
+        <span class="pillar__n">C</span>
+        <h3>Its context quietly stops being true</h3>
+        <p>Superseded reads sit next to current ones. A summary claims a file was changed; the log has no record of it. The session log is not a complete record of mutations — Observer's own recon found four files modified with no tool call that wrote them.</p>
+        <div class="pillar__foot"><span>Observable as</span><b>log ≠ disk</b></div>
+      </article>
+    </div>
+  </div>
+</section>
