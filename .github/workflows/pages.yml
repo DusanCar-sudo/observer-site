@@ -22,7 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+
       - name: Verify the page
         run: |
           test -s index.html
@@ -31,8 +31,22 @@ jobs:
           test -s scripts/loop.js && grep -q "ObserverLoop" scripts/loop.js
           test -s assets/hero-observer.webp
           echo "index.html is the verified artifact — parts/ is the source it was built from"
+
+      - name: Stage only the published files
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets scripts styles _site/
+          test -f _site/index.html
+          test -f _site/scripts/loop.js
+          test -f _site/styles/tokens.css
+          echo "staged $(find _site -type f | wc -l) files, $(du -sh _site | cut -f1)"
+
+      - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+
       - id: deployment
         uses: actions/deploy-pages@v4
