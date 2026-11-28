@@ -27,7 +27,9 @@ jobs:
         run: |
           test -s index.html
           grep -q "hero-observer.webp" index.html
-          grep -q "ObserverLoop" index.html
+          grep -q 'scripts/loop.js' index.html
+          test -s scripts/loop.js && grep -q "ObserverLoop" scripts/loop.js
+          test -s assets/hero-observer.webp
           echo "index.html is the verified artifact — parts/ is the source it was built from"
       - uses: actions/upload-pages-artifact@v3
         with:
