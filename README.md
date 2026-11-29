@@ -4,7 +4,7 @@ The marketing site for [Observer](https://github.com/DusanCar-sudo/Observer), a 
 supervisory runtime that sits between an AI agent and its model and governs the quality of the
 agent's thinking: grounding, attention, context.
 
-**Live:** https://observer-aura.vercel.app
+**Live:** https://dusancar-sudo.github.io/observer-site/
 
 ## What's here
 

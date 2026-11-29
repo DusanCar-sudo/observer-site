@@ -60,7 +60,7 @@
         <p class="hero__lede">A standalone supervisor for AI agents. It does no work of its own. It sits between an agent and its model, keeps it grounded in evidence it actually has, breaks it out of loops, and keeps context clean enough for both to remain possible.</p>
         <div class="hero__cta">
           <a class="btn btn--brass" href="#loop">Watch it catch a loop <span aria-hidden="true">↓</span></a>
-          <a class="btn btn--ghost" href="https://github.com/DusanCar-sudo/observer" target="_blank" rel="noopener">Read the design record <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="https://github.com/DusanCar-sudo/Observer" target="_blank" rel="noopener">Read the design record <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hero__meta"><span class="mono">fail open · I1</span><span class="dot">·</span><span class="mono">no silent mutation · I2</span><span class="dot">·</span><span class="mono">never authors facts · I3</span></p>
       </div>
@@ -93,14 +93,13 @@
 </section>
 
 
-
 <!-- 01 · WHY -->
 <section class="section" id="why" data-chapter="1" aria-labelledby="why-title">
   <div class="wrap">
     <div class="eyebrow reveal"><span class="eyebrow__n">01</span>Why a supervisor<span class="eyebrow__rule"></span></div>
     <div class="chapter-head">
       <h2 class="display reveal" id="why-title">You cannot fix a mind<br>from <em>outside</em> its request path.</h2>
-      <p class="lede reveal">Reading an agent's logs lets you complain afterwards. Only standing in the middle lets you act. Observer is a gateway between the agent and its model: it terminates, normalises, judges, and forwards. A read-only watcher covers the agents that can't be rerouted. Both share one analysis core, so policy is written once.</p>
+      <p class="lede reveal">Reading an agent's logs lets you complain afterwards. Only standing in the middle lets you act. Observer is a gateway between the agent and its model: it terminates, normalises, judges, and forwards. A read-only watcher covers the agents that can't be rerouted. Both share one analysis core, so policy is written once. Judgment runs against any cloud or local model you pick, leaving your workstation's GPU and CPU free for builds — deterministic loop checks run locally, while model calls are idle-gated and hash-deduplicated so a quiescent or unchanged pane costs zero tokens.</p>
     </div>
 
     <div class="split" style="margin-bottom:64px">
@@ -136,7 +135,6 @@
     </div>
   </div>
 </section>
-
 <!-- 02 · THREE JOBS + LOOP INSTRUMENT -->
 <section class="section" id="three" data-chapter="2" aria-labelledby="three-title" style="background:var(--void-2)">
   <div class="wrap">
@@ -203,7 +201,6 @@
     </div>
   </div>
 </section>
-
 <!-- 04 · INVARIANTS -->
 <section class="section" id="invariants" data-chapter="4" aria-labelledby="inv-title">
   <div class="wrap">
@@ -294,7 +291,6 @@
     </div>
   </div>
 </section>
-
 <!-- 06 · EVIDENCE + RECORD -->
 <section class="section" id="record" data-chapter="6" aria-labelledby="rec-title">
   <div class="wrap">
@@ -411,8 +407,8 @@
       <li class="is-now">
         <span class="st st--now">Now · V0–V4</span>
         <h3>Byte-faithful pass-through</h3>
-        <p>Capture, gateway and rig. Socket-byte identity including chunk boundaries; fail-open proven by poisoning; latency gated reference-relative.</p>
-        <p class="meta">DSH → qwen · OpenAI-compatible · SSE streaming</p>
+        <p>Capture, gateway and rig. Socket-byte identity including chunk boundaries; fail-open proven by poisoning; latency gated reference-relative. Cloud model judgment uses zero local VRAM, with idle gating and error backoff built in.</p>
+        <p class="meta">DSH → qwen · OpenAI-compatible · zero local GPU · SSE streaming</p>
       </li>
       <li class="is-next">
         <span class="st">Next · V5–V7</span>
